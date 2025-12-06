@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Studi Kelayakan Proyek</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 50px;
+            animation: fadeIn 0.6s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .section-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            flex: 1;
+        }
+
+        .section-title h2 {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .conclusion {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            margin-bottom: 25px;
+            font-weight: 600;
+            font-size: 1.1em;
+            box-shadow: 0 5px 15px rgba(17, 153, 142, 0.3);
+        }
+
+        .subsection {
+            margin-bottom: 30px;
+        }
+
+        .subsection h3 {
+            color: #764ba2;
+            font-size: 1.3em;
+            margin-bottom: 15px;
+            padding-left: 15px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            border-left: 5px solid #667eea;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-box li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .info-box li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #11998e;
+            font-weight: bold;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .timeline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .timeline-item {
+            flex: 1;
+            min-width: 200px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .timeline-item h4 {
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+
+        .timeline-item p {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 30px 0;
+            box-shadow: 0 10px 30px rgba(240, 147, 251, 0.3);
+        }
+
+        .highlight h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .highlight p {
+            font-size: 1.8em;
+            font-weight: bold;
+        }
+
+        .risk-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .risk-card {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .risk-card h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9em;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2em;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .section-number {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2em;
+            }
+
+            .section-title h2 {
+                font-size: 1.4em;
+            }
+
+            .timeline-item {
+                min-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Studi Kelayakan Proyek</h1>
+            <p>Analisis Komprehensif Kelayakan Teknis, Ekonomi, Operasional, Jadwal, dan Hukum</p>
+        </header>
+
+        <div class="content">
+            <!-- Section 1: Kelayakan Teknis -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">1</div>
+                    <div class="section-title">
+                        <h2>Kelayakan Teknis</h2>
+                    </div>
+                </div>
+
+                <div class="conclusion">
+                    ✅ Kesimpulan: LAYAK — Teknologi mudah diakses, skalabel, dan sesuai kemampuan
+                </div>
+
+                <div class="subsection">
+                    <h3>A. Infrastruktur dan Teknologi</h3>
+                    <div class="info-box">
+                        <p><strong>Stack teknologi yang digunakan modern, ringan, dan mudah dipelajari:</strong></p>
+                        <ul>
+                            <li><strong>Frontend:</strong> React, CSS, JS (modular & scalable)</li>
+                            <li><strong>Backend:</strong> Node.js + Express</li>
+                            <li><strong>Database:</strong> Supabase / Firebase (gratis & stabil)</li>
+                            <li><strong>Discord API:</strong> Dokumentasi sangat lengkap</li>
+                            <li><strong>WhatsApp Bot:</strong> Menggunakan provider resmi</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>B. Skalabilitas Teknologi</h3>
+                    <div class="info-box">
+                        <p>Hosting dapat dimulai dari free-tier (Vercel, Railway, Render). Sistem dapat ditingkatkan sewaktu-waktu tanpa harus migrasi besar.</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>C. Risiko Teknis</h3>
+                    <div class="risk-grid">
+                        <div class="risk-card">
+                            <h4>⚠️ Biaya WhatsApp API</h4>
+                            <p>Biaya penggunaan WhatsApp API per pesan perlu diperhitungkan</p>
+                        </div>
+                        <div class="risk-card">
+                            <h4>⚠️ Beban Traffic</h4>
+                            <p>Traffic meningkat mendadak dapat mempengaruhi performa</p>
+                        </div>
+                        <div class="risk-card">
+                            <h4>⚠️ User Experience</h4>
+                            <p>Keseimbangan antara user experience vs iklan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 2: Kelayakan Ekonomi -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">2</div>
+                    <div class="section-title">
+                        <h2>Kelayakan Ekonomi</h2>
+                    </div>
+                </div>
+
+                <div class="conclusion">
+                    ✅ Kesimpulan: LAYAK (Skenario Optimis) — Profit bulanan stabil & risiko kecil
+                </div>
+
+                <div class="subsection">
+                    <h3>A. Estimasi Pendapatan Bulanan</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Sumber Pendapatan</th>
+                                    <th>Estimasi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Premium (25 orang × Rp35.000)</td>
+                                    <td><strong>Rp 875.000</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Top-up WhatsApp Bot</td>
+                                    <td><strong>Rp 250.000 – 375.000</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>Pendapatan Ads (user gratis)</td>
+                                    <td><strong>Rp 75.000 – 200.000</strong></td>
+                                </tr>
+                                <tr style="background: #e7f3ff; font-weight: bold;">
+                                    <td>Total Pendapatan (Optimis)</td>
+                                    <td>Rp 1.200.000 – Rp 1.450.000 / bulan</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>B. Estimasi Pengeluaran</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Jenis Pengeluaran</th>
+                                    <th>Estimasi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Server & Database</td>
+                                    <td>Rp 0 – 150.000</td>
+                                </tr>
+                                <tr>
+                                    <td>Domain</td>
+                                    <td>Rp 20.000 – 25.000</td>
+                                </tr>
+                                <tr>
+                                    <td>WhatsApp API Provider</td>
+                                    <td>Rp 50.000 – 150.000</td>
+                                </tr>
+                                <tr>
+                                    <td>Emergency Fund</td>
+                                    <td>Rp 50.000</td>
+                                </tr>
+                                <tr style="background: #ffe7e7; font-weight: bold;">
+                                    <td>Total Pengeluaran</td>
+                                    <td>Rp 150.000 – 375.000 / bulan</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="highlight">
+                    <h3>💰 Laba Bersih (Optimis)</h3>
+                    <p>Rp 900.000 – Rp 1.300.000 per bulan</p>
+                </div>
+            </div>
+
+            <!-- Section 3: Kelayakan Operasional -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">3</div>
+                    <div class="section-title">
+                        <h2>Kelayakan Operasional</h2>
+                    </div>
+                </div>
+
+                <div class="conclusion">
+                    ✅ Kesimpulan: LAYAK — Operasional ringan dan bisa dikelola satu orang
+                </div>
+
+                <div class="subsection">
+                    <h3>A. Target Pengguna</h3>
+                    <div class="info-box">
+                        <ul>
+                            <li>Siswa SMK / mahasiswa TI</li>
+                            <li>Freelancer dan developer pemula</li>
+                            <li>UMKM kecil dan kreator project</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>B. Beban Operasional</h3>
+                    <div class="info-box">
+                        <ul>
+                            <li>Monitoring server & performa</li>
+                            <li>Perbaikan bug ringan</li>
+                            <li>Pengelolaan top-up WhatsApp</li>
+                            <li>Dukungan komunitas Discord</li>
+                            <li>Optimasi iklan user gratis</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 4: Kelayakan Jadwal -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">4</div>
+                    <div class="section-title">
+                        <h2>Kelayakan Jadwal</h2>
+                    </div>
+                </div>
+
+                <div class="conclusion">
+                    ✅ Kesimpulan: LAYAK — Jadwal 14 minggu realistis untuk scope proyek ini dengan 1 developer, menggunakan teknologi familiar, dan memiliki waktu cadangan untuk troubleshooting
+                </div>
+
+                <div class="highlight">
+                    <h3>⏱️ Estimasi Total Pengerjaan</h3>
+                    <p>14 Minggu (3,5 Bulan)</p>
+                </div>
+
+                <div class="subsection">
+                    <h3>A. Breakdown Fase Pengembangan</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Fase</th>
+                                    <th>Durasi</th>
+                                    <th>Aktivitas Utama</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Foundation</strong></td>
+                                    <td>2 minggu</td>
+                                    <td>Setup infrastruktur, database schema, environment setup</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Bot Discord</strong></td>
+                                    <td>1–2 minggu</td>
+                                    <td>Develop Discord bot, command system, integrasi API</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Website + WBS System</strong></td>
+                                    <td>2–4 minggu</td>
+                                    <td>Frontend React, backend API, sistem autentikasi, WBS logic</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>WhatsApp System</strong></td>
+                                    <td>1–2 minggu</td>
+                                    <td>Integrasi WhatsApp API, bot logic, top-up system</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Testing</strong></td>
+                                    <td>1–2 minggu</td>
+                                    <td>Unit testing, integration testing, bug fixing, UAT</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Launch</strong></td>
+                                    <td>1 minggu</td>
+                                    <td>Deployment, monitoring, dokumentasi, soft launch</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>B. Timeline Visual</h3>
+                    <div class="timeline">
+                        <div class="timeline-item">
+                            <h4>📋 Foundation</h4>
+                            <p>2 minggu</p>
+                            <small>Minggu 1-2</small>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>🤖 Bot Discord</h4>
+                            <p>1–2 minggu</p>
+                            <small>Minggu 3-4</small>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>🌐 Website + WBS</h4>
+                            <p>2–4 minggu</p>
+                            <small>Minggu 5-8</small>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>💬 WhatsApp System</h4>
+                            <p>1–2 minggu</p>
+                            <small>Minggu 9-10</small>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>🧪 Testing</h4>
+                            <p>1–2 minggu</p>
+                            <small>Minggu 11-12</small>
+                        </div>
+                        <div class="timeline-item">
+                            <h4>🚀 Launch</h4>
+                            <p>1 minggu</p>
+                            <small>Minggu 13-14</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>C. Faktor Kelayakan Jadwal</h3>
+                    <div class="info-box">
+                        <p><strong>Mengapa jadwal ini LAYAK?</strong></p>
+                        <ul>
+                            <li><strong>Teknologi familiar & banyak dokumentasi:</strong> React, Node.js, Express sudah mainstream dengan tutorial lengkap. Discord API dan WhatsApp API provider juga sudah mature dengan dokumentasi detail.</li>
+                            <li><strong>Scope jelas & tidak overambitious:</strong> Fitur-fitur terdefinisi dengan baik dan tidak terlalu kompleks untuk MVP. Fokus pada core functionality dulu.</li>
+                            <li><strong>Satu developer bisa handle:</strong> Dengan breakdown fase yang jelas, satu orang mampu menyelesaikan dalam 3-4 jam per hari selama 14 minggu.</li>
+                            <li><strong>Fleksibilitas pengembangan:</strong> Jika ada fase yang lebih cepat selesai, waktu bisa dialokasikan untuk polish atau fase berikutnya.</li>
+                            <li><strong>MVP-first approach:</strong> Proyek bisa diluncurkan lebih cepat dengan fitur minimal, lalu ditambahkan fitur lain post-launch.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>D. Buffer Waktu per Fase</h3>
+                    <div class="info-box">
+                        <p><strong>Apa itu buffer waktu?</strong> Buffer adalah waktu cadangan yang dialokasikan untuk menangani hal-hal tak terduga seperti bug kompleks, learning curve teknologi baru, atau revisi requirement.</p>
+                    </div>
+                    
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Fase</th>
+                                    <th>Waktu Aktual</th>
+                                    <th>Buffer</th>
+                                    <th>Total Dialokasikan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Foundation</td>
+                                    <td>1.5 minggu</td>
+                                    <td>0.5 minggu (33%)</td>
+                                    <td>2 minggu</td>
+                                </tr>
+                                <tr>
+                                    <td>Bot Discord</td>
+                                    <td>1 minggu</td>
+                                    <td>0.5-1 minggu (50-100%)</td>
+                                    <td>1–2 minggu</td>
+                                </tr>
+                                <tr>
+                                    <td>Website + WBS</td>
+                                    <td>2.5 minggu</td>
+                                    <td>0.5-1.5 minggu (20-60%)</td>
+                                    <td>2–4 minggu</td>
+                                </tr>
+                                <tr>
+                                    <td>WhatsApp System</td>
+                                    <td>1 minggu</td>
+                                    <td>0.5-1 minggu (50-100%)</td>
+                                    <td>1–2 minggu</td>
+                                </tr>
+                                <tr>
+                                    <td>Testing</td>
+                                    <td>1 minggu</td>
+                                    <td>0.5-1 minggu (50-100%)</td>
+                                    <td>1–2 minggu</td>
+                                </tr>
+                                <tr>
+                                    <td>Launch</td>
+                                    <td>0.5 minggu</td>
+                                    <td>0.5 minggu (100%)</td>
+                                    <td>1 minggu</td>
+                                </tr>
+                                <tr style="background: #e7f3ff; font-weight: bold;">
+                                    <td>TOTAL</td>
+                                    <td>~9-10 minggu</td>
+                                    <td>~4-5 minggu (40-50%)</td>
+                                    <td>14 minggu</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="info-box" style="margin-top: 20px; background: #d4edda; border-left-color: #28a745;">
+                        <p><strong>💡 Kenapa buffer penting?</strong></p>
+                        <ul>
+                            <li><strong>Troubleshooting tak terduga:</strong> Bug yang sulit ditemukan atau dependency issue</li>
+                            <li><strong>Learning curve:</strong> Waktu untuk mempelajari fitur API yang belum familiar</li>
+                            <li><strong>Revisi requirement:</strong> Perubahan kecil dari feedback awal</li>
+                            <li><strong>Kelelahan & produktivitas:</strong> Tidak setiap hari produktivitas 100%</li>
+                            <li><strong>Testing menyeluruh:</strong> Waktu ekstra untuk memastikan kualitas</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>E. Risiko Jadwal</h3>
+                    <div class="risk-grid">
+                        <div class="risk-card">
+                            <h4>⚠️ Kompleksitas Tak Terduga</h4>
+                            <p><strong>Risiko:</strong> Fitur ternyata lebih rumit dari perkiraan</p>
+                            <p><strong>Mitigasi:</strong> Buffer 40-50% di setiap fase sudah memperhitungkan ini</p>
+                        </div>
+                        <div class="risk-card">
+                            <h4>⚠️ Ketergantungan API</h4>
+                            <p><strong>Risiko:</strong> API Discord/WhatsApp berubah atau ada limitasi</p>
+                            <p><strong>Mitigasi:</strong> Integrasi API dilakukan di minggu pertama untuk deteksi dini</p>
+                        </div>
+                        <div class="risk-card">
+                            <h4>⚠️ Testing Memanjang</h4>
+                            <p><strong>Risiko:</strong> Banyak bug ditemukan saat testing</p>
+                            <p><strong>Mitigasi:</strong> Testing iteratif sejak development + alokasi 2 minggu untuk testing</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <h3>F. Alternatif Skenario</h3>
+                    <div class="info-box">
+                        <p><strong>🚀 Fast-track scenario (10 minggu):</strong></p>
+                        <p>Jika diperlukan peluncuran lebih cepat, fokus pada MVP dengan fitur inti saja (Discord bot + website dasar + WhatsApp basic). Fitur premium dan optimasi bisa di post-launch.</p>
+                        
+                        <p style="margin-top: 15px;"><strong>🐢 Extended scenario (18 minggu):</strong></p>
+                        <p>Jika ada keterbatasan waktu per hari (hanya 1-2 jam) atau ingin lebih banyak polish dan testing, jadwal bisa diperpanjang tanpa mengurangi kualitas.</p>
+                        
+                        <p style="margin-top: 15px;"><strong>⚡ Parallel development (11 minggu):</strong></p>
+                        <p>Dengan 2 developer, beberapa fase bisa dikerjakan bersamaan (Discord bot + Website parallel), menghemat 3 minggu.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Section 5: Kelayakan Hukum -->
+            <div class="section">
+                <div class="section-header">
+                    <div class="section-number">5</div>
+                    <div class="section-title">
+                        <h2>Kelayakan Hukum</h2>
+                    </div>
+                </div>
+
+                <div class="conclusion">
+                    ✅ Kesimpulan: AMAN — Selama mengikuti regulasi API & privasi
+                </div>
+
+                <div class="subsection">
+                    <h3>A. Syarat Kepatuhan</h3>
+                    <div class="info-box">
+                        <ul>
+                            <li>Menggunakan provider WhatsApp API resmi</li>
+                            <li>Menyediakan Terms of Service & Privacy Policy</li>
+                            <li>Mematuhi DMCA dan konten user</li>
+                            <li>Sistem pelaporan untuk keamanan</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Studi Kelayakan Proyek. Dokumen ini disusun untuk analisis internal.</p>
+        </footer>
+    </div>
+</body>
+</html>
